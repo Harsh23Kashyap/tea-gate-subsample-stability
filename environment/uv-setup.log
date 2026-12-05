@@ -1,0 +1,20 @@
+Using CPython 3.12.13
+Resolved 12 packages in 368ms
+uv lock --python 3.12  0.07s user 0.04s system 19% cpu 0.567 total
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+Downloading pandas (10.8MiB)
+ Downloaded pandas
+Prepared 1 package in 6.17s
+Installed 10 packages in 1.23s
+ + iniconfig==2.3.1
+ + numpy==2.2.6
+ + packaging==26.4
+ + pandas==2.2.3
+ + pluggy==1.7.0
+ + pytest==8.3.5
+ + python-dateutil==4.0.0
+ + pytz==2026.6
+ + scipy==1.15.3
+ + tzdata==2026.6
+uv sync --python 3.12 --frozen  0.39s user 1.06s system 18% cpu 7.714 total

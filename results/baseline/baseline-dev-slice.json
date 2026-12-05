@@ -1,0 +1,84 @@
+{
+ "scipy": "1.15.3",
+ "tutorials": {
+  "pearson": {
+   "p_values": [
+    {
+     "test": "pearson",
+     "reported": "6.96925e-06",
+     "ours": 6.9692504664203765e-06,
+     "agrees": true
+    },
+    {
+     "test": "kendall",
+     "reported": "2.04198e-05",
+     "ours": 2.0419780693976607e-05,
+     "agrees": true
+    },
+    {
+     "test": "spearman",
+     "reported": "2.83575e-05",
+     "ours": 2.8357505361058644e-05,
+     "agrees": true
+    }
+   ],
+   "gate": {
+    "passes": false,
+    "p_min": 0.0001396258179261735,
+    "margin": 2.5540042741136366,
+    "checks": {
+     "shapiro[Illiteracy]": 0.0001396258179261735,
+     "shapiro[Life Exp]": 0.4423285274672069
+    }
+   },
+   "gate_reported_passes": false,
+   "gate_agrees": true,
+   "extra": {
+    "pearson": 6.9692504664203765e-06,
+    "kendall": 2.0419780693976607e-05,
+    "spearman": 2.8357505361058644e-05
+   }
+  },
+  "students_t": {
+   "p_values": [
+    {
+     "test": "students_t",
+     "reported": ".00012",
+     "ours": 0.0001236489726653278,
+     "agrees": true
+    },
+    {
+     "test": "mannwhitney_u",
+     "reported": "9.27319e-05",
+     "ours": 0.0001854638756589154,
+     "agrees": false,
+     "agrees_after_halving": true
+    },
+    {
+     "test": "welchs_t",
+     "reported": ".00065",
+     "ours": 0.0006505783178002,
+     "agrees": true
+    }
+   ],
+   "gate": {
+    "passes": true,
+    "p_min": 0.07962094630866196,
+    "margin": 0.20205733060746087,
+    "checks": {
+     "shapiro[Prob|So=1]": 0.07962094630866196,
+     "shapiro[Prob|So=0]": 0.11358362897653518,
+     "levene": 0.2892595697890929
+    }
+   },
+   "gate_reported_passes": true,
+   "gate_agrees": true,
+   "extra": {
+    "students_t": 0.0001236489726653278,
+    "mannwhitney_u": 0.0001854638756589154,
+    "welchs_t": 0.0006505783178002,
+    "mannwhitney_u_half_two_sided": 9.27319378294577e-05
+   }
+  }
+ }
+}

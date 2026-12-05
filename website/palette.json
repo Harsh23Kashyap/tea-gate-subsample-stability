@@ -1,0 +1,33 @@
+{
+ "pairs": [
+  {"name": "light primary text on page", "fg": "#1f211e", "bg": "#f5f5f2", "kind": "text"},
+  {"name": "light primary text on surface", "fg": "#1f211e", "bg": "#ffffff", "kind": "text"},
+  {"name": "light secondary text on page", "fg": "#474b45", "bg": "#f5f5f2", "kind": "text"},
+  {"name": "light secondary text on surface", "fg": "#474b45", "bg": "#ffffff", "kind": "text"},
+  {"name": "light muted text on page", "fg": "#585d55", "bg": "#f5f5f2", "kind": "text"},
+  {"name": "light muted text on surface", "fg": "#585d55", "bg": "#ffffff", "kind": "text"},
+  {"name": "light primary text on milk-tea accent", "fg": "#1f211e", "bg": "#d2baac", "kind": "text"},
+  {"name": "light primary text on rank-side shading", "fg": "#1f211e", "bg": "#ece2db", "kind": "text"},
+  {"name": "light steeped ink on page", "fg": "#6b4632", "bg": "#f5f5f2", "kind": "text"},
+  {"name": "light steeped ink on surface", "fg": "#6b4632", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light rail tick on surface", "fg": "#5f645c", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light rail tick on rank-side shading", "fg": "#5f645c", "bg": "#ece2db", "kind": "ui"},
+  {"name": "light selected marker outline on shading", "fg": "#6b4632", "bg": "#ece2db", "kind": "ui"},
+  {"name": "light axis and control border on surface", "fg": "#8b9086", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light control border on page", "fg": "#858a80", "bg": "#f5f5f2", "kind": "ui"},
+  {"name": "dark primary text on page", "fg": "#ecebe6", "bg": "#181a18", "kind": "text"},
+  {"name": "dark primary text on surface", "fg": "#ecebe6", "bg": "#222522", "kind": "text"},
+  {"name": "dark secondary text on page", "fg": "#c4c6bf", "bg": "#181a18", "kind": "text"},
+  {"name": "dark secondary text on surface", "fg": "#c4c6bf", "bg": "#222522", "kind": "text"},
+  {"name": "dark muted text on surface", "fg": "#a7aaa2", "bg": "#222522", "kind": "text"},
+  {"name": "dark muted text on page", "fg": "#a7aaa2", "bg": "#181a18", "kind": "text"},
+  {"name": "dark primary text on milk-tea accent", "fg": "#1f211e", "bg": "#d2baac", "kind": "text"},
+  {"name": "dark milk-tea accent as text on surface", "fg": "#d2baac", "bg": "#222522", "kind": "text"},
+  {"name": "dark primary text on rank-side shading", "fg": "#ecebe6", "bg": "#3b332e", "kind": "text"},
+  {"name": "dark rail tick on surface", "fg": "#a7aaa2", "bg": "#222522", "kind": "ui"},
+  {"name": "dark rail tick on rank-side shading", "fg": "#a7aaa2", "bg": "#3b332e", "kind": "ui"},
+  {"name": "dark selected marker outline on shading", "fg": "#e6d6cc", "bg": "#3b332e", "kind": "ui"},
+  {"name": "dark axis and control border on surface", "fg": "#6f736b", "bg": "#222522", "kind": "ui"},
+  {"name": "dark control border on page", "fg": "#6f736b", "bg": "#181a18", "kind": "ui"}
+ ]
+}

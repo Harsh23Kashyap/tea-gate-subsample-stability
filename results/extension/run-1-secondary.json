@@ -1,0 +1,51 @@
+{
+ "run": 1,
+ "alpha": 0.05,
+ "datasets": {
+  "pointbiserial": {
+   "draws": 402,
+   "p_min_quantiles": {
+    "min": 3.071549482491993e-05,
+    "q05": 5.1660468981137626e-05,
+    "median": 0.00015716522136312837,
+    "q95": 0.00036023092470969837,
+    "max": 0.0004180326496757645
+   },
+   "draws_gate_passes": 0,
+   "selection_flips_recounted": 0,
+   "gated_conclusion_flips": 0,
+   "rank_conclusion_flips": 0,
+   "recount_matches_summary": true
+  },
+  "f_test": {
+   "draws": 402,
+   "p_min_quantiles": {
+    "min": 0.1184490560784411,
+    "q05": 0.1470765316603763,
+    "median": 0.2381299451016291,
+    "q95": 0.421586768234636,
+    "max": 0.5887274599220889
+   },
+   "draws_gate_passes": 402,
+   "selection_flips_recounted": 0,
+   "gated_conclusion_flips": 0,
+   "rank_conclusion_flips": 0,
+   "recount_matches_summary": true
+  },
+  "kruskal_wallis": {
+   "draws": 402,
+   "p_min_quantiles": {
+    "min": 9.27814751966758e-06,
+    "q05": 6.873721546147035e-05,
+    "median": 0.00035149511806246015,
+    "q95": 0.0010591184121339443,
+    "max": 0.0029857500364450403
+   },
+   "draws_gate_passes": 0,
+   "selection_flips_recounted": 0,
+   "gated_conclusion_flips": 181,
+   "rank_conclusion_flips": 181,
+   "recount_matches_summary": true
+  }
+ }
+}

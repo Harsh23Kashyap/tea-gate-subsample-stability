@@ -1,0 +1,545 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/run-1/summary.json": "b21c071838aa928a534fcc506c3f1f1e21bc68e99fa9a1ffd92ee3d95961911d",
+  "results/extension/run-1/progress.jsonl": "0ed07af837f21f07e28cbc7fb034d17212f23dd65db3767af0982de926d3d49d",
+  "results/extension/run-1/receipt.json.gz": "e9667f071304ba87fa6668eca7d5b30866892b345e120102b8aecac794352bb8",
+  "results/extension/run-1/pointbiserial-draws.jsonl": "f51bab1639d7bfb3dce60a2122ddea105f08300743f03b8bdce5893b9750d283",
+  "results/extension/run-1/f_test-draws.jsonl": "431bce491015bd6e5d678680fc8fcd0f6d8df5436a7f70671984153a690e9f46",
+  "results/extension/run-1/kruskal_wallis-draws.jsonl": "08f47d31b70ed18088900e74a4192bd2d1100842a98228b1a123dbe828d0a9bd",
+  "private/third_party/tea-lang/tests/data/pbcorr.csv": "cc0f5055d690e563510114376f123983b1eebb578c54ed99c5e3d77158874b95",
+  "private/third_party/tea-lang/tests/data/cholesterol.csv": "e456fc24f05cd4b12d24da6e6e7f176e80299b8be63f0e1db414b0a116fbb230",
+  "private/third_party/tea-lang/tests/data/soya.csv": "06aaedfe9b9a7259b5dfb85c25ffe63bc0467bbabdf7e41df1b545b625bae0ec",
+  "PROTOCOL.md": "eb51059c4074985aca4dc5b2d3a9a5458b7334ac588881b308fb3ca51b261ac6",
+  "FEASIBILITY.md": "34219cbe40495d7f46f5f3c3b51d5e84bd975a7bfacd7dab4aea00562aaa5059"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "summary: draws, fraction and alpha match PROTOCOL.md",
+   "ok": true,
+   "detail": "402, 0.9, 0.05"
+  },
+  {
+   "name": "summary: dataset set and order match the cohort",
+   "ok": true,
+   "detail": "['pointbiserial', 'f_test', 'kruskal_wallis']"
+  },
+  {
+   "name": "pointbiserial: pbcorr.csv sha256 matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "cc0f5055d690e563510114376f123983b1eebb578c54ed99c5e3d77158874b95"
+  },
+  {
+   "name": "pointbiserial: run receipt input sha256 matches the pin",
+   "ok": true,
+   "detail": "['cc0f5055d690e563510114376f123983b1eebb578c54ed99c5e3d77158874b95']"
+  },
+  {
+   "name": "pointbiserial: row count matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "60 rows"
+  },
+  {
+   "name": "pointbiserial: seed is 8000",
+   "ok": true,
+   "detail": "8000"
+  },
+  {
+   "name": "pointbiserial: full-data gate decision",
+   "ok": true,
+   "detail": "recomputed False"
+  },
+  {
+   "name": "pointbiserial: full-data p_min and margin",
+   "ok": true,
+   "detail": "recomputed p_min 8.50537e-05, margin 2.7693"
+  },
+  {
+   "name": "pointbiserial: full-data precondition p-values (3 checks)",
+   "ok": true,
+   "detail": "levene, shapiro[time|gender=0], shapiro[time|gender=1]"
+  },
+  {
+   "name": "pointbiserial: agreement with the paper's Tea choice",
+   "ok": true,
+   "detail": "gate False, paper False"
+  },
+  {
+   "name": "pointbiserial: 402 draws numbered 0 to 401 in file order",
+   "ok": true,
+   "detail": "402 records"
+  },
+  {
+   "name": "pointbiserial: every draw keeps round(0.9 n_g) distinct rows per group",
+   "ok": true,
+   "detail": "0 of 402 draws fail; per-group sizes [25, 29]; 402 distinct subsets"
+  },
+  {
+   "name": "pointbiserial: kept rows regenerate from seed 8000",
+   "ok": true,
+   "detail": "0 of 402 draws differ"
+  },
+  {
+   "name": "pointbiserial: per-draw passes recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "pointbiserial: per-draw selection_flip recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "pointbiserial: per-draw gated_conclusion_flip recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "pointbiserial: per-draw rank_conclusion_flip recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "pointbiserial: per-draw p_min recomputed from kept rows",
+   "ok": true,
+   "detail": "largest relative difference 0"
+  },
+  {
+   "name": "pointbiserial: selection flip count",
+   "ok": true,
+   "detail": "recomputed 0 of 402"
+  },
+  {
+   "name": "pointbiserial: flip rate and exact 95% interval",
+   "ok": true,
+   "detail": "recomputed 0.0000, interval 0.0000 to 0.0091"
+  },
+  {
+   "name": "pointbiserial: stability class",
+   "ok": true,
+   "detail": "recomputed stable"
+  },
+  {
+   "name": "pointbiserial: conclusion-flip discordant counts",
+   "ok": true,
+   "detail": "recomputed 0, 0, 0"
+  },
+  {
+   "name": "pointbiserial: conclusion verdict below the floor of 10",
+   "ok": true,
+   "detail": "inconclusive (below the discordant-pair floor)"
+  },
+  {
+   "name": "f_test: cholesterol.csv sha256 matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "e456fc24f05cd4b12d24da6e6e7f176e80299b8be63f0e1db414b0a116fbb230"
+  },
+  {
+   "name": "f_test: run receipt input sha256 matches the pin",
+   "ok": true,
+   "detail": "['e456fc24f05cd4b12d24da6e6e7f176e80299b8be63f0e1db414b0a116fbb230']"
+  },
+  {
+   "name": "f_test: row count matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "50 rows"
+  },
+  {
+   "name": "f_test: seed is 8001",
+   "ok": true,
+   "detail": "8001"
+  },
+  {
+   "name": "f_test: full-data gate decision",
+   "ok": true,
+   "detail": "recomputed True"
+  },
+  {
+   "name": "f_test: full-data p_min and margin",
+   "ok": true,
+   "detail": "recomputed p_min 0.348255, margin 0.8429"
+  },
+  {
+   "name": "f_test: full-data precondition p-values (6 checks)",
+   "ok": true,
+   "detail": "levene, shapiro[response|trt=1time], shapiro[response|trt=2times], shapiro[response|trt=4times], shapiro[response|trt=drugD], shapiro[response|trt=drugE]"
+  },
+  {
+   "name": "f_test: agreement with the paper's Tea choice",
+   "ok": true,
+   "detail": "gate True, paper True"
+  },
+  {
+   "name": "f_test: 402 draws numbered 0 to 401 in file order",
+   "ok": true,
+   "detail": "402 records"
+  },
+  {
+   "name": "f_test: every draw keeps round(0.9 n_g) distinct rows per group",
+   "ok": true,
+   "detail": "0 of 402 draws fail; per-group sizes [9, 9, 9, 9, 9]; 402 distinct subsets"
+  },
+  {
+   "name": "f_test: kept rows regenerate from seed 8001",
+   "ok": true,
+   "detail": "0 of 402 draws differ"
+  },
+  {
+   "name": "f_test: per-draw passes recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "f_test: per-draw selection_flip recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "f_test: per-draw gated_conclusion_flip recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "f_test: per-draw rank_conclusion_flip recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "f_test: per-draw p_min recomputed from kept rows",
+   "ok": true,
+   "detail": "largest relative difference 0"
+  },
+  {
+   "name": "f_test: selection flip count",
+   "ok": true,
+   "detail": "recomputed 0 of 402"
+  },
+  {
+   "name": "f_test: flip rate and exact 95% interval",
+   "ok": true,
+   "detail": "recomputed 0.0000, interval 0.0000 to 0.0091"
+  },
+  {
+   "name": "f_test: stability class",
+   "ok": true,
+   "detail": "recomputed stable"
+  },
+  {
+   "name": "f_test: conclusion-flip discordant counts",
+   "ok": true,
+   "detail": "recomputed 0, 0, 0"
+  },
+  {
+   "name": "f_test: conclusion verdict below the floor of 10",
+   "ok": true,
+   "detail": "inconclusive (below the discordant-pair floor)"
+  },
+  {
+   "name": "kruskal_wallis: soya.csv sha256 matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "06aaedfe9b9a7259b5dfb85c25ffe63bc0467bbabdf7e41df1b545b625bae0ec"
+  },
+  {
+   "name": "kruskal_wallis: run receipt input sha256 matches the pin",
+   "ok": true,
+   "detail": "['06aaedfe9b9a7259b5dfb85c25ffe63bc0467bbabdf7e41df1b545b625bae0ec']"
+  },
+  {
+   "name": "kruskal_wallis: row count matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "80 rows"
+  },
+  {
+   "name": "kruskal_wallis: seed is 8002",
+   "ok": true,
+   "detail": "8002"
+  },
+  {
+   "name": "kruskal_wallis: full-data gate decision",
+   "ok": true,
+   "detail": "recomputed False"
+  },
+  {
+   "name": "kruskal_wallis: full-data p_min and margin",
+   "ok": true,
+   "detail": "recomputed p_min 0.000135907, margin 2.5657"
+  },
+  {
+   "name": "kruskal_wallis: full-data precondition p-values (5 checks)",
+   "ok": true,
+   "detail": "levene, shapiro[Sperm|Soya=1 Soya Meal], shapiro[Sperm|Soya=4 Soya Meals], shapiro[Sperm|Soya=7 Soya Meals], shapiro[Sperm|Soya=No Soya]"
+  },
+  {
+   "name": "kruskal_wallis: agreement with the paper's Tea choice",
+   "ok": true,
+   "detail": "gate False, paper False"
+  },
+  {
+   "name": "kruskal_wallis: 402 draws numbered 0 to 401 in file order",
+   "ok": true,
+   "detail": "402 records"
+  },
+  {
+   "name": "kruskal_wallis: every draw keeps round(0.9 n_g) distinct rows per group",
+   "ok": true,
+   "detail": "0 of 402 draws fail; per-group sizes [18, 18, 18, 18]; 402 distinct subsets"
+  },
+  {
+   "name": "kruskal_wallis: kept rows regenerate from seed 8002",
+   "ok": true,
+   "detail": "0 of 402 draws differ"
+  },
+  {
+   "name": "kruskal_wallis: per-draw passes recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "kruskal_wallis: per-draw selection_flip recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "kruskal_wallis: per-draw gated_conclusion_flip recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "kruskal_wallis: per-draw rank_conclusion_flip recomputed from kept rows",
+   "ok": true,
+   "detail": "0 of 402 differ"
+  },
+  {
+   "name": "kruskal_wallis: per-draw p_min recomputed from kept rows",
+   "ok": true,
+   "detail": "largest relative difference 0"
+  },
+  {
+   "name": "kruskal_wallis: selection flip count",
+   "ok": true,
+   "detail": "recomputed 0 of 402"
+  },
+  {
+   "name": "kruskal_wallis: flip rate and exact 95% interval",
+   "ok": true,
+   "detail": "recomputed 0.0000, interval 0.0000 to 0.0091"
+  },
+  {
+   "name": "kruskal_wallis: stability class",
+   "ok": true,
+   "detail": "recomputed stable"
+  },
+  {
+   "name": "kruskal_wallis: conclusion-flip discordant counts",
+   "ok": true,
+   "detail": "recomputed 0, 0, 0"
+  },
+  {
+   "name": "kruskal_wallis: conclusion verdict below the floor of 10",
+   "ok": true,
+   "detail": "inconclusive (below the discordant-pair floor)"
+  },
+  {
+   "name": "primary endpoint verdict",
+   "ok": true,
+   "detail": "recomputed H1 refuted"
+  },
+  {
+   "name": "mechanism check fields",
+   "ok": true,
+   "detail": "{\"order_by_margin\": [\"f_test\", \"kruskal_wallis\", \"pointbiserial\"], \"smallest_margin_has_highest_rate\": true, \"unstable_margins_below_stable_margins\": true}"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap draw records 0 and 1 of f_test",
+   "rejected": true,
+   "failed_checks": [
+    "f_test: 402 draws numbered 0 to 401 in file order",
+    "f_test: kept rows regenerate from seed 8001"
+   ]
+  },
+  {
+   "name": "reorder: swap the kept rows of kruskal_wallis draws 10 and 11, numbering intact",
+   "rejected": true,
+   "failed_checks": [
+    "kruskal_wallis: kept rows regenerate from seed 8002",
+    "kruskal_wallis: per-draw p_min recomputed from kept rows"
+   ]
+  },
+  {
+   "name": "score change: pointbiserial draw 5 p_min times 1.001",
+   "rejected": true,
+   "failed_checks": [
+    "pointbiserial: per-draw p_min recomputed from kept rows"
+   ]
+  },
+  {
+   "name": "score change: kruskal_wallis selection_flips 0 to 1 in summary.json",
+   "rejected": true,
+   "failed_checks": [
+    "kruskal_wallis: selection flip count"
+   ]
+  },
+  {
+   "name": "score change: f_test full-data Levene p-value plus .01",
+   "rejected": true,
+   "failed_checks": [
+    "f_test: full-data precondition p-values (6 checks)"
+   ]
+  },
+  {
+   "name": "membership change: f_test draw 3 keeps row 6 instead of row 0 (same group)",
+   "rejected": true,
+   "failed_checks": [
+    "f_test: kept rows regenerate from seed 8001"
+   ]
+  },
+  {
+   "name": "membership change: pointbiserial draw 0 repeats a row in place of its last row",
+   "rejected": true,
+   "failed_checks": [
+    "pointbiserial: every draw keeps round(0.9 n_g) distinct rows per group",
+    "pointbiserial: kept rows regenerate from seed 8000",
+    "primary endpoint verdict"
+   ]
+  },
+  {
+   "name": "label flip: kruskal_wallis draw 7 passes and selection_flip inverted",
+   "rejected": true,
+   "failed_checks": [
+    "kruskal_wallis: per-draw passes recomputed from kept rows",
+    "kruskal_wallis: per-draw selection_flip recomputed from kept rows"
+   ]
+  },
+  {
+   "name": "label flip: f_test class stable to unstable in summary.json",
+   "rejected": true,
+   "failed_checks": [
+    "f_test: stability class"
+   ]
+  },
+  {
+   "name": "label flip: primary verdict refuted to supported",
+   "rejected": true,
+   "failed_checks": [
+    "primary endpoint verdict"
+   ]
+  },
+  {
+   "name": "hash: one newline byte appended to the soya.csv bytes",
+   "rejected": true,
+   "failed_checks": [
+    "kruskal_wallis: soya.csv sha256 matches FEASIBILITY.md"
+   ]
+  }
+ ],
+ "recomputed": {
+  "datasets": {
+   "pointbiserial": {
+    "selection_flips": 0,
+    "draws": 402,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.009134343139488086
+    ],
+    "class": "stable",
+    "full_gate_passes": false,
+    "full_p_min": 8.505374057659586e-05,
+    "margin": 2.769276586139906,
+    "gated_conclusion_flips": 0,
+    "rank_conclusion_flips": 0,
+    "discordant": 0,
+    "p_min_median_min_max": [
+     0.00015716522136312837,
+     3.071549482491993e-05,
+     0.0004180326496757645
+    ]
+   },
+   "f_test": {
+    "selection_flips": 0,
+    "draws": 402,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.009134343139488086
+    ],
+    "class": "stable",
+    "full_gate_passes": true,
+    "full_p_min": 0.34825535320492124,
+    "margin": 0.8429277965661254,
+    "gated_conclusion_flips": 0,
+    "rank_conclusion_flips": 0,
+    "discordant": 0,
+    "p_min_median_min_max": [
+     0.2381299451016291,
+     0.1184490560784411,
+     0.5887274599220889
+    ]
+   },
+   "kruskal_wallis": {
+    "selection_flips": 0,
+    "draws": 402,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.009134343139488086
+    ],
+    "class": "stable",
+    "full_gate_passes": false,
+    "full_p_min": 0.00013590719128004134,
+    "margin": 2.5657275670986617,
+    "gated_conclusion_flips": 181,
+    "rank_conclusion_flips": 181,
+    "discordant": 0,
+    "p_min_median_min_max": [
+     0.00035149511806246015,
+     9.27814751966758e-06,
+     0.0029857500364450403
+    ]
+   }
+  },
+  "primary_endpoint": {
+   "classes": {
+    "pointbiserial": "stable",
+    "f_test": "stable",
+    "kruskal_wallis": "stable"
+   },
+   "unstable": 0,
+   "stable": 3,
+   "of": 3,
+   "verdict": "H1 refuted"
+  },
+  "mechanism_check": {
+   "order_by_margin": [
+    "f_test",
+    "kruskal_wallis",
+    "pointbiserial"
+   ],
+   "smallest_margin_has_highest_rate": true,
+   "unstable_margins_below_stable_margins": true
+  }
+ },
+ "informational": {
+  "rng_call_sequence_matches_draws_0_to_4": {
+   "pointbiserial": [
+    "choice per group, file order"
+   ],
+   "f_test": [
+    "choice per group, file order",
+    "choice per group, sorted levels"
+   ],
+   "kruskal_wallis": [
+    "choice per group, file order"
+   ]
+  },
+  "rng_call_sequence_note": "PROTOCOL.md fixes PCG64, the seeds and the per-group sizes but not the call order; the regeneration check uses the first candidate that reproduced draws 0 to 4 and then compares all 402 draws",
+  "p_value_tolerance": "relative 1e-09; booleans and counts exact"
+ },
+ "not_covered": [
+  "Tea's Z3 runtime, type checks and bootstrap fallback (PROTOCOL.md Validation scope)"
+ ]
+}

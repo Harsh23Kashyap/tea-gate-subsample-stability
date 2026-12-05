@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>Tea's assumption gate under row removal</title>
+  <meta name="description" content="An independent study of how often Tea's assumption checks change its test choice when 10% of a tutorial's rows are removed.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">Tea gate study</p>
+    <p class="masthead-meta">Independent study of Jun et al., UIST 2019</p>
+  </header>
+  <main id="main" tabindex="-1">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded, so the study and its draws cannot be shown yet. Check the connection, then try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="first" aria-labelledby="question">
+        <div class="first-text">
+          <h1 id="question">Does Tea's assumption gate change its test choice when 10% of the rows are removed?</h1>
+          <p class="lede">Tea, from the UIST 2019 paper by Jun, Daum, Roesch, Chasins, Berger, Just and Reinecke, lets an analyst state a study design and a hypothesis instead of a test. Its runtime checks each test's assumptions on the data, then picks one.</p>
+          <h2>Result on 3 evaluation tutorials, 402 subsamples each</h2>
+          <p class="claim" data-claim="C1"></p>
+          <h2>Gate-free control on the same subsamples</h2>
+          <p class="claim" data-claim="C6"></p>
+          <p class="actions"><a id="open-saved" class="button primary" href="#inspect">Inspect the saved draw</a></p>
+        </div>
+        <div class="first-side">
+          <aside class="saved" aria-labelledby="saved-title">
+            <h2 id="saved-title">Saved example: one subsample</h2>
+            <div id="saved-body"></div>
+          </aside>
+          <section class="parts" aria-labelledby="parts-title">
+            <h2 id="parts-title">Three parts of this study</h2>
+            <dl class="parts-list">
+              <div>
+                <dt>Replicated: released outputs and full data</dt>
+                <dd>Table 3 values from the released outputs, and Tea's full-data test choice (C12, C3).</dd>
+              </div>
+              <div>
+                <dt>Extended and measured: subsamples</dt>
+                <dd>The gate on 402 subsamples per tutorial with 10% of rows removed, beside a gate-free control (C1, C6).</dd>
+              </div>
+              <div>
+                <dt>This page's tool</dt>
+                <dd>Open a subsample, compare it with the full data and export a draw card that a bundled checker verifies.</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </section>
+
+      <section id="inspect" class="inspect" aria-labelledby="inspect-title">
+        <h2 id="inspect-title" tabindex="-1">Inspect one subsample of an evaluation tutorial</h2>
+        <div class="controls">
+          <fieldset class="datasets">
+            <legend>Tutorial</legend>
+            <div class="segmented" id="dataset-options"></div>
+          </fieldset>
+          <div class="draw-control">
+            <label for="draw">Draw id</label>
+            <div class="draw-row">
+              <button id="prev" type="button">Previous</button>
+              <input id="draw" type="number" inputmode="numeric" min="0" step="1">
+              <button id="next" type="button">Next</button>
+            </div>
+            <p id="draw-range" class="hint"></p>
+          </div>
+          <div class="jump">
+            <button id="jump-changed" type="button">Next draw whose .05 conclusion changed</button>
+            <p id="jump-note" class="hint"></p>
+          </div>
+          <div class="playback">
+            <div class="play-row">
+              <button id="play" type="button">Play forty draws</button>
+              <button id="pause" type="button">Pause</button>
+            </div>
+            <p class="hint">Playback: <span id="playstate">not started</span></p>
+            <p id="reduced-note" class="hint" hidden>Motion is reduced, so playback is off. Step with the draw control instead.</p>
+          </div>
+        </div>
+
+        <h3 id="rail-title">Gate rail: smallest check p-value per subsample</h3>
+        <figure class="rail-figure">
+          <p id="rail-scroll" class="hint" hidden>The chart scrolls sideways at this text size.</p>
+          <div class="scroll-region" role="region" aria-labelledby="rail-title" tabindex="0">
+            <svg id="rail" viewBox="0 0 720 268" role="img" aria-labelledby="rail-desc"><desc id="rail-desc">Gate rail</desc></svg>
+          </div>
+          <figcaption>
+            <p class="claim" data-claim="C5"></p>
+            <ul class="legend">
+              <li><span class="key key-tick" aria-hidden="true"></span>Tick: one subsample</li>
+              <li><span class="key key-full" aria-hidden="true"></span>Tall mark: full data</li>
+              <li><span class="key key-selected" aria-hidden="true"></span>Milk-tea marker: selected draw</li>
+              <li><span class="key key-shade" aria-hidden="true"></span>Shaded: gate fails</li>
+            </ul>
+          </figcaption>
+        </figure>
+
+        <h3 id="evidence-title">Selected draw against the full data</h3>
+        <p id="evidence-context" class="note"></p>
+        <div id="evidence" class="compare"></div>
+        <details id="full-checks-box">
+          <summary>Full-data assumption checks</summary>
+          <div class="details-body">
+            <ul id="full-checks" class="checks"></ul>
+            <p class="hint">Per-check p-values were saved for the full data only. Each subsample record keeps its smallest p-value, its gate result and its two conclusion flags.</p>
+          </div>
+        </details>
+
+        <div class="export-row">
+          <button id="export" type="button">Download this draw card</button>
+          <p class="hint">Checker, run from the package folder: <code>python3 website/tools/check_export.py &lt;file&gt;</code></p>
+        </div>
+
+        <details id="about-tool">
+          <summary>What this view shows and omits</summary>
+          <div class="details-body">
+            <p>Values come from the saved per-draw records, which the separate validator recomputed (C9). The view replays saved results. Nothing is recomputed in the browser. The tutorial rows are not shown because their data license is not stated, so the view lists row indices instead.</p>
+            <p>The gate here is this study's reimplementation of Tea's scipy checks. Tea's own runtime was not run (C14). A selection flip would mean the subsample's gate result differs from the full-data result.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="more" aria-label="Paper, extension, checks and sources">
+        <details id="paper">
+          <summary>The paper and what we reproduced</summary>
+          <div class="details-body">
+            <h3>What the paper set out to do</h3>
+            <p>Tea is a high-level declarative language for statistical analysis, built as an open-source Python library. Users state their study design, any parametric assumptions and their hypotheses, and the runtime chooses the tests.</p>
+            <h3>How Tea picks a test</h3>
+            <p>For each candidate test, Tea first asks whether a precondition contradicts something the user assumed. Otherwise it checks the precondition on the data, such as normality within groups or equal variances, and adds the result as a fact for the Z3 solver, which prunes the remaining tests. Tea runs every valid test and falls back to the bootstrap when none is valid.</p>
+            <h3>What the paper reported on textbook tutorials</h3>
+            <p>On 12 tutorials sampled from two R textbooks, Tea usually suggested the textbook's own test. Where it did not, the data were not normal and Tea suggested a rank-based test or the bootstrap. The paper says this switch did not change significance at the .05 level (Section 6, Table 3).</p>
+            <h3>Full data, 3 evaluation tutorials: our gate against Tea's reported choice</h3>
+            <p class="claim" data-claim="C3"></p>
+            <h3>Released-output replay, 2 development tutorials</h3>
+            <p class="claim" data-claim="C12"></p>
+          </div>
+        </details>
+
+        <details id="extension">
+          <summary>Extension details, 3 evaluation tutorials</summary>
+          <div class="details-body">
+            <h3>Exact interval for the flip rate, and the hypothesis</h3>
+            <p class="claim" data-claim="C2"></p>
+            <h3>Distance from the .05 cut on the full data</h3>
+            <p class="claim" data-claim="C4"></p>
+            <h3>Conclusion changes, gated procedure against the gate-free control</h3>
+            <p class="claim" data-claim="C7"></p>
+            <h3>Planned margin check on the 3 evaluation tutorials</h3>
+            <p class="claim" data-claim="C8"></p>
+          </div>
+        </details>
+
+        <details id="preseal">
+          <summary>Before the seal: Student's t development tutorial</summary>
+          <div class="details-body">
+            <p class="claim" data-claim="C11"></p>
+            <p>This was a diagnostic run on the development slice before the protocol was sealed. It has not had a clean rerun, and the Student's t tutorial is not one of the 3 evaluation tutorials.</p>
+          </div>
+        </details>
+
+        <details id="checks">
+          <summary>Validation and clean rerun</summary>
+          <div class="details-body">
+            <h3>Separate validator</h3>
+            <p class="claim" data-claim="C9"></p>
+            <h3>Clean rerun in the same locked environment</h3>
+            <p class="claim" data-claim="C10"></p>
+          </div>
+        </details>
+
+        <details id="methods">
+          <summary>Methods</summary>
+          <div class="details-body">
+            <p>The gate is reimplemented from <code>tea/z3_solver/solver.py</code> in tea-lang commit 9a2e244. It runs Shapiro-Wilk on the outcome within every group and Levene across groups, and it passes when every p-value is above .05. When it passes, the parametric test runs: Student's t for 2 groups, one-way F for more. When it fails, the rank-based test runs: Mann-Whitney U or Kruskal-Wallis.</p>
+            <p>Each subsample keeps 90% of the rows in every group, drawn without replacement with numpy's PCG64 generator and one fixed seed per tutorial. A selection flip is a subsample whose gate result differs from the full-data result. The control always runs the rank-based test on the same rows at the same alpha. The protocol, the code and the lock file were sealed before the run.</p>
+          </div>
+        </details>
+
+        <details id="limits">
+          <summary>Limits and unrun work</summary>
+          <div class="details-body">
+            <h3>Scope of this study</h3>
+            <p class="claim" data-claim="C13"></p>
+            <h3>Not run</h3>
+            <p class="claim" data-claim="C14"></p>
+            <h3>Differences in setup</h3>
+            <p>On the pointbiserial tutorial Tea fell back to the bootstrap, while the gated procedure here falls back to Mann-Whitney U. The protocol states this difference, and its effect was not measured.</p>
+            <p>A flip rate describes how one fixed dataset responds to row removal. It does not describe other datasets. The 3 evaluation tutorials sit far from the cut, so this study does not show that the gate is stable in general.</p>
+          </div>
+        </details>
+
+        <details id="evidence-list">
+          <summary>Evidence: claims, labels and files</summary>
+          <div class="details-body">
+            <ol id="claim-list" class="claim-list"></ol>
+          </div>
+        </details>
+
+        <details id="sources">
+          <summary>Sources and licenses</summary>
+          <div class="details-body">
+            <ul class="sources">
+              <li>Paper: Eunice Jun, Maureen Daum, Jared Roesch, Sarah E. Chasins, Emery D. Berger, Rene Just, Katharina Reinecke. "Tea: A High-level Language and Runtime System for Automating Statistical Analysis." UIST 2019. Preprint <a href="https://arxiv.org/abs/1904.05387v1">arXiv 1904.05387v1</a>.</li>
+              <li>Code and data: <a href="https://github.com/tea-lang-org/tea-lang">tea-lang</a>, commit 9a2e244, Apache License 2.0. The tutorial datasets come from Kabacoff, "R in Action", and Field, Miles and Field, "Discovering Statistics Using R". No data license is stated, so this site shows row indices and test results and leaves the rows out.</li>
+              <li>Design review method: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+              <li>Fonts: system fonts only. The page downloads no font files.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Tea: A High-level Language and Runtime System for Automating Statistical Analysis (Jun et al., UIST 2019); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

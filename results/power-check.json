@@ -1,0 +1,36 @@
+{
+ "draws_per_dataset": 402,
+ "max_clopper_pearson_half_width": 0.04996504382340031,
+ "flips_needed_for_unstable": 30,
+ "detectable_flip_rate_at_80pct_power": 0.086,
+ "dev_slice": {
+  "pearson": {
+   "full_gate_passes": false,
+   "full_p_min": 0.0001396258179261735,
+   "full_margin": 2.5540042741136366,
+   "selection_flips": 0,
+   "selection_flip_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.009134343139488086
+   ],
+   "gated_conclusion_flips": 0,
+   "rank_conclusion_flips": 0,
+   "discordant_pairs": 0
+  },
+  "students_t": {
+   "full_gate_passes": true,
+   "full_p_min": 0.07962094630866196,
+   "full_margin": 0.20205733060746087,
+   "selection_flips": 100,
+   "selection_flip_rate": 0.24875621890547264,
+   "ci95": [
+    0.207238646537049,
+    0.29401687899582707
+   ],
+   "gated_conclusion_flips": 0,
+   "rank_conclusion_flips": 0,
+   "discordant_pairs": 0
+  }
+ }
+}

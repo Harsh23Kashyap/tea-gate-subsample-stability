@@ -1,0 +1,19 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": ["tea-gate-prefs"],
+ "steps": [
+  {"name": "choose the F-test tutorial", "actions": [{"click": "label:has([data-dataset=f_test])"}], "expect": [{"text": ["#evidence-title", "F-test tutorial"]}, {"text": ["#jump-note", "No draw"]}]},
+  {"name": "choose Kruskal-Wallis and step to the next draw", "actions": [{"click": "label:has([data-dataset=kruskal_wallis])"}, {"fill": ["#draw", "0"]}, {"press": "Enter"}, {"click": "#next"}], "expect": [{"text": ["#evidence-title", "Draw 1 of the Kruskal-Wallis"]}]},
+  {"name": "jump to a draw whose conclusion changed", "actions": [{"click": "#jump-changed"}], "expect": [{"text": ["#evidence", "This draw: changed"]}]},
+  {"name": "type a draw id", "actions": [{"fill": ["#draw", "17"]}, {"press": "Tab"}], "expect": [{"text": ["#evidence-title", "Draw 17 "]}]},
+  {"name": "open the paper half", "actions": [{"click": "#paper summary"}], "expect": [{"visible": "#paper .details-body p"}]},
+  {"name": "open methods", "actions": [{"click": "#methods summary"}], "expect": [{"visible": "#methods p"}]}
+ ],
+ "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#reduced-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+ "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+ "colorSchemes": ["dark"],
+ "minTabStops": 10
+}

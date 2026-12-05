@@ -1,0 +1,107 @@
+{
+  "paper": {
+    "title": "Tea: A High-level Language and Runtime System for Automating Statistical Analysis",
+    "version": "arXiv 1904.05387v1 (PDF title ends in 'Analyses'; published at UIST 2019)",
+    "url": "https://arxiv.org/abs/1904.05387v1",
+    "pdf_sha256": "167fc0bb3d2dd489ec483841a54f519c8a1712a1b5f9536b3e5869287992668d"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction (full, from the LaTeX source)",
+    "5 Tea's Runtime System: Algorithm subsection only (from the LaTeX source)",
+    "6 Initial Evaluation (full)",
+    "Table 2: statistical tests supported (full, from the LaTeX source)",
+    "Table 3: results of applying Tea to 12 textbook tutorials (full, from the LaTeX source tea_results.tex)",
+    "7 Limitations and Future Work (full)",
+    "8 Discussion (full)"
+  ],
+  "pages_total": 11,
+  "pages_read": 4,
+  "pages_read_list": [
+    1,
+    6,
+    7,
+    8
+  ],
+  "pages_skimmed": 7,
+  "pages_skimmed_list": [
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11
+  ],
+  "pages_note": "Page 2 holds the end of the introduction (read from source) and the usage scenario (not read), so it counts as skimmed. The Algorithm subsection sits on page 5 or 6 and is read from source; no claim is taken from the rest of pages 3 to 5.",
+  "figures_total": 6,
+  "figures_inspected": [
+    "Table 2 (statistical tests supported), LaTeX source and page 6 text",
+    "Table 3 (results on 12 tutorials), LaTeX source tea_results.tex in full, page 7 text checked for the caption"
+  ],
+  "figures_not_inspected": [
+    "Figure 1 (overview)",
+    "Figure 2 (sample Tea program)",
+    "Figure 3 (hypotheses users can express)",
+    "Table 1 (comparison with other tools)"
+  ],
+  "code": {
+    "repo": "https://github.com/tea-lang-org/tea-lang",
+    "commit": "9a2e244fa3afa77e7108b943371a067bf9f0eec4",
+    "license": "Apache-2.0 (LICENSE.md)",
+    "files_read": [
+      {
+        "path": "evals/test_eval.py",
+        "lines": 93
+      },
+      {
+        "path": "pyproject.toml",
+        "lines": 32
+      },
+      {
+        "path": "LICENSE.md",
+        "lines": 5
+      },
+      {
+        "path": "tests/data/README.md",
+        "lines": 20
+      },
+      {
+        "path": "SOURCES.md",
+        "lines": 16
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "path": "evals/test_eval.py lines 61-118, 136-295, 313-372",
+      "reason": "express depth; read in the baseline stage when the Table 3 replay is wired up"
+    },
+    {
+      "path": "tea/ (api.py 280 lines, build.py 372 lines, z3_solver/)",
+      "reason": "runtime internals; read only the functions the Table 3 replay calls, in the baseline stage"
+    },
+    {
+      "path": "tests/test_integration.py",
+      "reason": "probably produces the 'Tea suggests' column; not confirmed, not read"
+    },
+    {
+      "path": "paper sections 2, 3, 4, 9, 10 and the rest of 5",
+      "reason": "skimmed at express depth; no claim is taken from them"
+    },
+    {
+      "path": "tests/data/README.md lines 21-69",
+      "reason": "express depth; dataset table rows for the Field et al. files not read"
+    }
+  ],
+  "open_questions": [
+    "Section 6 says the 12 tutorials include eight parametric tests, four non-parametric tests and one Chi-square test (13), but Table 3 lists 7 parametric, 4 non-parametric and 1 Chi-square tutorial (12).",
+    "Do the UIST 2019 camera-ready numbers match arXiv v1? The UIST PDF linked from the tea-lang README (http://tea-lang.org/index_files/tea_UIST2019.pdf) was not fetched.",
+    "Which normality and equal-variance checks, and which alpha, does Tea use for its precondition checks? Not stated in the sections read.",
+    "Which script produced the 'Tea suggests' column of Table 3? evals/test_eval.py computes the candidate tests with scipy and statsmodels directly.",
+    "Bootstrap results are reported only as '<0.05'; the interval method and resample count are not stated in the sections read.",
+    "Does tealang 0.5.0 (2026) reproduce the 2019 test choices, and is the 2019 code tagged in the repository?",
+    "evals/test_eval.py names spiderLong.csv for the paired t tutorial; it is not in tests/data/ (spiderLong_within.csv is). Same data or not is unchecked."
+  ]
+}

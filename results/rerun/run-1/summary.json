@@ -1,0 +1,106 @@
+{
+ "draws_per_dataset": 402,
+ "fraction": 0.9,
+ "alpha": 0.05,
+ "datasets": {
+  "pointbiserial": {
+   "seed": 8000,
+   "full_gate": {
+    "passes": false,
+    "p_min": 8.505374057659586e-05,
+    "margin": 2.769276586139906,
+    "checks": {
+     "shapiro[time|gender=1]": 0.7245623331202309,
+     "shapiro[time|gender=0]": 8.505374057659586e-05,
+     "levene": 0.1236664183656623
+    }
+   },
+   "reported_tea_gate_passes": false,
+   "full_gate_matches_paper": true,
+   "selection_flips": 0,
+   "selection_flip_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.009134343139488086
+   ],
+   "class": "stable",
+   "conclusions": {
+    "gated_only": 0,
+    "rank_only": 0,
+    "discordant": 0,
+    "verdict": "inconclusive (below the discordant-pair floor)"
+   }
+  },
+  "f_test": {
+   "seed": 8001,
+   "full_gate": {
+    "passes": true,
+    "p_min": 0.34825535320492124,
+    "margin": 0.8429277965661254,
+    "checks": {
+     "shapiro[response|trt=1time]": 0.5089875129894407,
+     "shapiro[response|trt=2times]": 0.7665157674756322,
+     "shapiro[response|trt=4times]": 0.6614160889309213,
+     "shapiro[response|trt=drugD]": 0.37420662664758314,
+     "shapiro[response|trt=drugE]": 0.34825535320492124,
+     "levene": 0.538900030312492
+    }
+   },
+   "reported_tea_gate_passes": true,
+   "full_gate_matches_paper": true,
+   "selection_flips": 0,
+   "selection_flip_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.009134343139488086
+   ],
+   "class": "stable",
+   "conclusions": {
+    "gated_only": 0,
+    "rank_only": 0,
+    "discordant": 0,
+    "verdict": "inconclusive (below the discordant-pair floor)"
+   }
+  },
+  "kruskal_wallis": {
+   "seed": 8002,
+   "full_gate": {
+    "passes": false,
+    "p_min": 0.00013590719128004134,
+    "margin": 2.5657275670986617,
+    "checks": {
+     "shapiro[Sperm|Soya=No Soya]": 0.0010359171016107848,
+     "shapiro[Sperm|Soya=1 Soya Meal]": 0.002153893820016896,
+     "shapiro[Sperm|Soya=4 Soya Meals]": 0.00013590719128004134,
+     "shapiro[Sperm|Soya=7 Soya Meals]": 0.07039080308424607,
+     "levene": 0.042365141831993976
+    }
+   },
+   "reported_tea_gate_passes": false,
+   "full_gate_matches_paper": true,
+   "selection_flips": 0,
+   "selection_flip_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.009134343139488086
+   ],
+   "class": "stable",
+   "conclusions": {
+    "gated_only": 0,
+    "rank_only": 0,
+    "discordant": 0,
+    "verdict": "inconclusive (below the discordant-pair floor)"
+   }
+  }
+ },
+ "mechanism_check": {
+  "order_by_margin": [
+   "f_test",
+   "kruskal_wallis",
+   "pointbiserial"
+  ],
+  "smallest_margin_has_highest_rate": true,
+  "unstable_margins_below_stable_margins": true
+ },
+ "primary": "H1 refuted: all evaluation datasets are stable"
+}

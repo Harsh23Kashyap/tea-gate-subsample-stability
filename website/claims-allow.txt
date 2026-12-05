@@ -1,0 +1,5 @@
+# Structural numbers shown in the static pages: citation year and arXiv identifier of the paper, license versions
+2019
+1904
+2.0
+4.0

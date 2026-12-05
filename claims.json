@@ -1,0 +1,162 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Removing 10% of the rows changed the precondition gate's test choice on 0 of 402 subsamples in each of 3 Table 3 tutorials (pointbiserial, F-test, Kruskal-Wallis).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/summary.json#/fraction",
+    "results/extension/run-1/summary.json#/draws_per_dataset",
+    "results/extension/run-1/summary.json#/datasets/pointbiserial/selection_flips",
+    "results/extension/run-1/summary.json#/datasets/f_test/selection_flips",
+    "results/extension/run-1/summary.json#/datasets/kruskal_wallis/selection_flips"
+   ],
+   "display_values": ["10%", "0 of 402", "3", "Table 3"]
+  },
+  {
+   "id": "C2",
+   "text": "The exact 95% interval for each flip rate is 0 to .0091, below the .05 stable bound, so 3 of 3 datasets are stable and the hypothesis that at least 1 of 3 is unstable is refuted.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/summary.json#/datasets/pointbiserial/ci95",
+    "results/extension/run-1/summary.json#/datasets/f_test/ci95",
+    "results/extension/run-1/summary.json#/datasets/kruskal_wallis/ci95",
+    "results/extension/run-1/summary.json#/primary",
+    "PROTOCOL.md#Primary endpoint"
+   ],
+   "display_values": ["95%", "0", ".0091", ".05", "3 of 3", "1 of 3"]
+  },
+  {
+   "id": "C3",
+   "text": "On the full data the reimplemented gate makes the choice the paper reports for Tea on 3 of 3 tutorials: it fails for pointbiserial and Kruskal-Wallis and passes for the F-test.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/summary.json#/datasets/pointbiserial/full_gate_matches_paper",
+    "results/extension/run-1/summary.json#/datasets/f_test/full_gate_matches_paper",
+    "results/extension/run-1/summary.json#/datasets/kruskal_wallis/full_gate_matches_paper"
+   ],
+   "display_values": ["3 of 3"]
+  },
+  {
+   "id": "C4",
+   "text": "The smallest precondition p-value is far from .05 on all 3 datasets: the margin |log10(p_min / .05)| is .84 for the F-test, 2.57 for Kruskal-Wallis and 2.77 for pointbiserial.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/summary.json#/datasets/f_test/full_gate/margin",
+    "results/extension/run-1/summary.json#/datasets/kruskal_wallis/full_gate/margin",
+    "results/extension/run-1/summary.json#/datasets/pointbiserial/full_gate/margin"
+   ],
+   "display_values": [".05", "3", "log10", ".84", "2.57", "2.77"]
+  },
+  {
+   "id": "C5",
+   "text": "Across 402 subsamples per dataset no smallest p-value crossed .05: it ranged .118 to .589 for the F-test, 9.3e-06 to .0030 for Kruskal-Wallis and 3.1e-05 to 4.2e-04 for pointbiserial.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1-secondary.json#/datasets/f_test/p_min_quantiles",
+    "results/extension/run-1-secondary.json#/datasets/kruskal_wallis/p_min_quantiles",
+    "results/extension/run-1-secondary.json#/datasets/pointbiserial/p_min_quantiles"
+   ],
+   "display_values": ["402", ".05", ".118", ".589", "9.3e-06", ".0030", "3.1e-05", "4.2e-04"]
+  },
+  {
+   "id": "C6",
+   "text": "The gate-free control, which always runs the rank-based test, changed its .05 conclusion on the same draws as the gated procedure: 0 of 402 for pointbiserial, 0 of 402 for the F-test and 181 of 402 for Kruskal-Wallis.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1-secondary.json#/datasets/pointbiserial/gated_conclusion_flips",
+    "results/extension/run-1-secondary.json#/datasets/pointbiserial/rank_conclusion_flips",
+    "results/extension/run-1-secondary.json#/datasets/f_test/gated_conclusion_flips",
+    "results/extension/run-1-secondary.json#/datasets/f_test/rank_conclusion_flips",
+    "results/extension/run-1-secondary.json#/datasets/kruskal_wallis/gated_conclusion_flips",
+    "results/extension/run-1-secondary.json#/datasets/kruskal_wallis/rank_conclusion_flips"
+   ],
+   "display_values": [".05", "0 of 402", "181 of 402"]
+  },
+  {
+   "id": "C7",
+   "text": "With 0 discordant draws on each dataset against a floor of 10, the comparison of conclusion changes between gated and gate-free selection is inconclusive.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/summary.json#/datasets/pointbiserial/conclusions",
+    "results/extension/run-1/summary.json#/datasets/f_test/conclusions",
+    "results/extension/run-1/summary.json#/datasets/kruskal_wallis/conclusions",
+    "PROTOCOL.md#Analysis plan"
+   ],
+   "display_values": ["0", "10"]
+  },
+  {
+   "id": "C8",
+   "text": "The planned margin check is uninformative: all 3 flip rates tie at 0 and no dataset is unstable, so it passes only vacuously.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/summary.json#/mechanism_check",
+    "results/extension/run-1/summary.json#/datasets/pointbiserial/selection_flip_rate"
+   ],
+   "display_values": ["3", "0"]
+  },
+  {
+   "id": "C9",
+   "text": "A separate validator that does not import the gate code recomputed all 1,206 draws from the kept row indices and the pinned CSV files: 67 of 67 checks passed and 11 of 11 planted corruptions were rejected.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests",
+    "results/extension-validation.json#/passed"
+   ],
+   "display_values": ["1,206", "67 of 67", "11 of 11"]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun in the same locked environment matched the first run on 72 of 72 compared fields and files, with 0 differences.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/compared",
+    "results/rerun.json#/differences",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": ["72 of 72", "0"]
+  },
+  {
+   "id": "C11",
+   "text": "Before the protocol was sealed, the Student's t tutorial, whose smallest p-value was .0796, changed the gate's choice on 100 of 402 subsamples (exact 95% interval .207 to .294), so the gate does flip when the data are near the cut.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/power-check.json#/dev_slice/students_t/full_p_min",
+    "results/power-check.json#/dev_slice/students_t/selection_flips",
+    "results/power-check.json#/dev_slice/students_t/ci95"
+   ],
+   "display_values": [".0796", "100 of 402", "95%", ".207", ".294"]
+  },
+  {
+   "id": "C12",
+   "text": "Replaying the released outputs on the 2 development tutorials, 5 of 6 Table 3 p-values agreed at printed precision, the Mann-Whitney U value agreed after halving, and the gate gave the reported Tea choice on 2 of 2.",
+   "label": "released-output replay",
+   "evidence": [
+    "results/baseline/baseline-dev-slice.json",
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": ["2", "5 of 6", "Table 3", "2 of 2"]
+  },
+  {
+   "id": "C13",
+   "text": "The study covers 3 of 12 Table 3 tutorials, one alpha (.05) and one subsample size (90% of rows), with a reimplementation of the gate's scipy checks rather than Tea's Z3 runtime.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Evaluation cohort",
+    "PROTOCOL.md#Validation scope"
+   ],
+   "display_values": ["3 of 12", "Table 3", ".05", "90%"]
+  },
+  {
+   "id": "C14",
+   "text": "Tea's own runtime on the same subsamples and a sweep over other alpha values are unrun.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md#Unrun",
+    "CONTINUATION.md"
+   ],
+   "display_values": []
+  }
+ ]
+}
