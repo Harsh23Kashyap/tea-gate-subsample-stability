@@ -2,6 +2,9 @@
 
 An independent study of one step in Tea, the statistical analysis language described in "Tea: A High-level Language and Runtime System for Automating Statistical Analysis" by Eunice Jun, Maureen Daum, Jared Roesch, Sarah E. Chasins, Emery D. Berger, Rene Just and Katharina Reinecke (UIST 2019, arXiv 1904.05387v1). Tea picks a statistical test by checking that test's preconditions on the data. This package reimplements Tea's normality and equal-variance checks, replays part of the paper's Table 3, measures how often the test choice changes when 10% of the rows are removed, and shows every subsample on a static website.
 
+- [Live study and interactive explorer](https://harsh23kashyap.github.io/tea-gate-subsample-stability/)
+- [GitHub repository](https://github.com/Harsh23Kashyap/tea-gate-subsample-stability)
+
 ## Question
 
 When Tea chooses between a parametric test and a rank-based alternative by checking normality (Shapiro-Wilk per group) and equal variance (Levene), how often does removing 10% of the rows change that choice? The question, the hypothesis, the cohort and the analysis plan were sealed in `PROTOCOL.md` on 2026-12-01, before the run.
