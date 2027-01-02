@@ -24,12 +24,14 @@
       <section class="first" aria-labelledby="question">
         <div class="first-text">
           <h1 id="question">Does Tea pick a different statistical test after removing 10% of the rows?</h1>
-          <p class="lede">Tea, from the UIST 2019 paper by Jun, Daum, Roesch, Chasins, Berger, Just and Reinecke, lets an analyst state a study design and a hypothesis instead of a test. Its runtime checks each test's assumptions on the data, then picks one.</p>
-          <h2>Result on 3 evaluation tutorials, 402 subsamples each</h2>
-          <p class="claim" data-claim="C1"></p>
-          <h2>Gate-free control on the same subsamples</h2>
-          <p class="claim" data-claim="C6"></p>
-          <p class="actions"><a id="open-saved" class="button primary" href="#inspect">Inspect the saved draw</a></p>
+          <p class="lede">Removing 10% of the rows from each group changed Tea’s test choice in <strong>0 of 402 subsamples</strong> on each of the three tutorials.</p>
+          <p class="actions"><a id="open-saved" class="button primary" href="#inspect">Compare a saved subsample with the full data</a></p>
+          <details>
+            <summary>See the confidence bound and gate-free control</summary>
+            <p>The upper 95% confidence bound on the change rate was 0.91% for each tutorial.</p>
+            <p class="claim" data-claim="C1"></p>
+            <p class="claim" data-claim="C6"></p>
+          </details>
         </div>
         <div class="first-side">
           <aside class="saved" aria-labelledby="saved-title">
@@ -56,7 +58,7 @@
         </div>
       </section>
 
-      <section id="inspect" class="inspect" aria-labelledby="inspect-title">
+      <section id="inspect" tabindex="-1" class="inspect" aria-labelledby="inspect-title">
         <h2 id="inspect-title" tabindex="-1">Inspect one subsample of an evaluation tutorial</h2>
         <div class="controls">
           <fieldset class="datasets">
